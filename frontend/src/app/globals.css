@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Carnival carousel - a rotating swap-ring on deep plum */
+  --plum-rgb: 26 15 30; /* #1a0f1e deep plum */
+  --plum-2-rgb: 36 21 42;
+  --plum-3-rgb: 48 28 56;
+  --edge: rgba(255, 180, 61, 0.18);
+
+  --ink-rgb: 245 236 248; /* primary text */
+  --muted-rgb: 188 168 198; /* secondary */
+  --faint-rgb: 132 112 144; /* tertiary */
+
+  --gold-rgb: 255 180 61; /* #ffb43d carousel gold - seals */
+  --pink-rgb: 255 93 143; /* #ff5d8f carnival pink - the HAVE side */
+  --teal-rgb: 67 196 214; /* #43c4d6 - the WANT side */
+
+  --font-display: 'Gabarito', sans-serif;
+  --font-body: 'Public Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: rgb(var(--plum-rgb));
+  background-image:
+    radial-gradient(900px 600px at 50% -10%, rgba(255, 180, 61, 0.1), transparent 60%),
+    radial-gradient(700px 500px at 12% 110%, rgba(255, 93, 143, 0.09), transparent 60%),
+    radial-gradient(700px 500px at 88% 110%, rgba(67, 196, 214, 0.09), transparent 60%);
+  background-attachment: fixed;
+  color: rgb(var(--ink-rgb));
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1;
+  overflow-x: hidden;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--gold-rgb));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgba(255, 180, 61, 0.3);
+  color: rgb(var(--ink-rgb));
+}
+
+/* ---- carnival helpers --------------------------------------------------- */
+
+.gold-glow {
+  box-shadow: 0 0 0 1px rgba(255, 180, 61, 0.5), 0 0 30px -8px rgba(255, 180, 61, 0.6);
+}
+.text-gold-glow {
+  text-shadow: 0 0 18px rgba(255, 180, 61, 0.55);
+}
+
+/* the perforated edge of a trade ticket */
+.perf {
+  position: relative;
+}
+.perf::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 0;
+  border-top: 2px dashed rgba(255, 180, 61, 0.4);
+  top: 50%;
+}
+
+/* rotating carousel ring on the hero */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-spin {
+  animation: spin-slow 48s linear infinite;
+}
+.ring-spin-fast {
+  animation: spin-slow 6s linear infinite;
+}
+
+/* the top marquee scroll */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* broker weighing pulse */
+@keyframes weigh {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.weigh {
+  animation: weigh 1.4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* skeleton shimmer */
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+.skeleton {
+  background: rgba(255, 180, 61, 0.1);
+  border-radius: 8px;
+  animation: pulse-soft 1.5s ease-in-out infinite;
+}
+
+/* confetti seal burst */
+@keyframes pop-seal {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop-seal {
+  animation: pop-seal 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--plum-rgb));
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 180, 61, 0.22);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 180, 61, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
